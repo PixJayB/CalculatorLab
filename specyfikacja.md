@@ -1,15 +1,27 @@
 # Specyfikacja kalkulatora programisty
 
+- [Liczby i systemy liczbowe](#liczby-i-systemy-liczbowe)
+
+- [Operacje arytmetyczne](#operacje-arytmetyczne)
+
+- [Operacje bitowe](#operacje-bitowe)
+
+- [Edycja wprowadzanych danych](#edycja-wprowadzanych-danych)
+
+- [Pamięć](#pamięć)
+
+- [Obsługa błędów](#obsługa-błędów)
+
 ## Liczby i systemy liczbowe
 ### Reprezentacja liczb:
 - Liczby ze znakiem.
 - Reprezentacja w kodzie uzupełnień do dwóch (U2).
 
 ### Zakresy liczbowe i rozmiar słowa
-- QWORD: $[-9\:223\:372\:036\:854\:775\:808;\:9\:223\:372\:036\:854\:775\:807]$; 64 b
-- DWORD: $[-2\:147\:483\:648;\:2\:147\:483\:647]$; 32 b
-- WORD: $[-32\:768;\:32\:767]$; 16 b
-- BYTE: $[-128;\:127]$; 8 b
+- QWORD: $[\:-9\:223\:372\:036\:854\:775\:808;\:9\:223\:372\:036\:854\:775\:807\:]$; 64 b
+- DWORD: $[\:-2\:147\:483\:648;\:2\:147\:483\:647\:]$; 32 b
+- WORD: $[\:-32\:768;\:32\:767\:]$; 16 b
+- BYTE: $[\:-128;\:127\:]$; 8 b
 
 ### Rzutowanie:
 - Z mniejszego typu na większy: zachowanie wartości i znaku (propagacja w lewo jedynek w przypadku liczb ujemnych oraz zer w przypadku liczb nieujemnych).
@@ -43,7 +55,7 @@
 -  Binarne:
     - `+` – dodawanie.
     - `-` – odejmowanie.
-    - `*` – mnożenie.
+    - `×` – mnożenie.
     - `÷` – dzielenie.
     - `%` – modulo (reszta z dzielenia).
 
@@ -69,26 +81,26 @@ Wykonywane na wszystkich bitach słowa.
     - `AND` – koniunkcja bitowa.
     - `OR` – alternatywa bitowa.
     - `XOR` – alternatywa bitowa wykluczająca.
-`NAND` – negacja koniunkcji bitowej.
-`NOR` – negacja alternatywy bitowej.
+    - `NAND` – negacja koniunkcji bitowej.
+    - `NOR` – negacja alternatywy bitowej.
 
 - Unarne:
     - `NOT` – negacja bitów słowa.
 
-- Przesunięcia bitowe `<<` `>>`
-    - Arytmetyczne:
-        - Operator binarny
-        - W lewo: przesuwa w lewo, najmłodsze bity uzupełnia zerami.
-        - W prawo: przesuwa w prawo, najstarsze bity uzupełnia bitem znaku.
-    - Logiczne:
-        - Operator binarny
-        - Przesuwa w odpowiednią stronę, zwolnione bity uzupełnia zerami.
-    - Przesunięcie cykliczne:
-        - Operator unarny
-        - Przesuwa w odpowiednią stronę, zwolnione bity uzupełnia kolejno bitami przeniesionymi z drugiej strony
-    - Przesunięcie cykliczne z przeniesieniem:
-        - Operator unarny
-        - Przesuwa w odpowiednią stronę; pierwszy zwolniony bit jest uzupełniany wartością flagi przeniesienia (carry), następne są uzupełniane kolejno bitami przeniesionymi z drugiej strony; ostatni z przeniesionych bitów jest przechowywany w pamięci
+### Przesunięcia bitowe `<<` `>>`
+- Arytmetyczne:
+    - Operator binarny
+    - W lewo: przesuwa w lewo, najmłodsze bity uzupełnia zerami.
+    - W prawo: przesuwa w prawo, najstarsze bity uzupełnia bitem znaku.
+- Logiczne:
+    - Operator binarny
+    - Przesuwa w odpowiednią stronę, zwolnione bity uzupełnia zerami.
+- Przesunięcie cykliczne:
+    - Operator unarny
+    - Przesuwa w odpowiednią stronę, zwolnione bity uzupełnia kolejno bitami przeniesionymi z drugiej strony
+- Przesunięcie cykliczne z przeniesieniem:
+    - Operator unarny
+    - Przesuwa w odpowiednią stronę; pierwszy zwolniony bit jest uzupełniany wartością flagi przeniesienia (carry), następne są uzupełniane kolejno bitami przeniesionymi z drugiej strony; ostatni z przeniesionych bitów jest przechowywany w pamięci
 
 ## Edycja wprowadzanych danych
 
@@ -114,9 +126,9 @@ Operacje zachowują bieżący rozmiar słowa.
 ## Obsługa błędów
 Opis błędu | Reakcja na błąd
 -|-
-**Dzielenie przez 0**|Wyświetlenie komunikatu o braku możliwości dzielenia przez 0.
-**Modulo 0**|Wyświetlenie komunikatu o niezdefiniowanym wyniku.
-**Niedozwolone znaki**|Zablokowanie wprowadzania niedozwolonych znaków – niedozwolone znaki są zablokowane na klawiaturze ekranowej, a wprowadzone z klawiatury fizycznej nie powodują żadnych zmian.
+**Dzielenie przez 0** | Wyświetlenie komunikatu o braku możliwości dzielenia przez 0.
+**Modulo 0** | Wyświetlenie komunikatu o niezdefiniowanym wyniku.
+**Niedozwolone znaki** | Zablokowanie wprowadzania niedozwolonych znaków – niedozwolone znaki są zablokowane na klawiaturze ekranowej, a wprowadzone z klawiatury fizycznej nie powodują żadnych zmian.
 
 ### Kontynuacja działań po błędzie 
 Komunikat o błędzie można wyczyścić wywołując funkcję C/CE lub wprowadzając liczbę.
