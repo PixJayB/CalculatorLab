@@ -45,6 +45,14 @@
         - $@$ – operacja arytmetyczna;
         - $n$ – szerokość słowa w bitach;
 
+
+### Wyświetlanie liczb
+
+- Dowolna liczba reprezentowana w systemie numerycznym (BIN, OCT, DEC, HEX) jest wyświetlana w interfejsie z przerwami w zapisie (znak spacji) co odpowiednio (4, 3, 3, 4) bity dla każdego systemu.
+- Liczby ujemne są reprezentowane w systemie dziesiętnym ze znakiem `-`, a w pozostałych systemach z uzupełnieniem do 2
+
+- liczby dodatnie w systemie binarnym wyświetlane są tak aby wypisane było tylko tyle najstarszych zer aby dopełnić wyświetlany napis do liczby podzielnej przez 4 (np. liczba 257 wyświetlana jest jako `0001 0000 0001`)
+
 ### Konwersja między systemami:
 - Każda wprowadzona liczba jest prezentowana równocześnie w czterech systemach liczbowych.
 - Zmiana aktywnego systemu pozwala wprowadzać dalsze dane w wybranej podstawie.
