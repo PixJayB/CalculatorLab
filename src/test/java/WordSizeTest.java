@@ -1,31 +1,47 @@
-import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import java.util.stream.Stream;
-
+import calculator.Number;
+import calculator.WordSize;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import calculator.WordSize;
+import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class WordSizeTest {
-
-    private static Stream<Arguments> sizesSource() {
+    static Stream<Arguments> sizesSource() {
         return Stream.of(
-            Arguments.of(WordSize.BYTE,(byte)8),
-            Arguments.of(WordSize.WORD,(byte)16),
-            Arguments.of(WordSize.DWORD,(byte)32),
-            Arguments.of(WordSize.QWORD,(byte)64)
+                Arguments.of(WordSize.BYTE, 8, -128L, 127L),
+                Arguments.of(WordSize.WORD, 16, -32768L, 32767L),
+                Arguments.of(WordSize.DWORD, 32, -2147483648L, 2147483647L),
+                Arguments.of(WordSize.QWORD, 64, Long.MIN_VALUE, Long.MAX_VALUE)
         );
-
-
     }
 
     @ParameterizedTest
     @MethodSource("sizesSource")
-    public void sizes(WordSize wordSize, byte size) {
-        assertEquals(size, wordSize.value());
+    void wordSizeAndSignedBoundaries(WordSize size, int bits, long min, long max) {
+        assertEquals(bits, size.value());
+        assertEquals(min, new Number(min, size).getLongValue());
+        assertEquals(max, new Number(max, size).getLongValue());
+    }
+
+    static Stream<Arguments> truncationSource() {
+        return Stream.of(
+                Arguments.of(128L, WordSize.BYTE, -128L),
+                Arguments.of(255L, WordSize.BYTE, -1L),
+                Arguments.of(256L, WordSize.BYTE, 0L),
+                Arguments.of(-129L, WordSize.BYTE, 127L),
+                Arguments.of(32768L, WordSize.WORD, -32768L),
+                Arguments.of(65536L, WordSize.WORD, 0L),
+                Arguments.of(2147483648L, WordSize.DWORD, -2147483648L),
+                Arguments.of(4294967296L, WordSize.DWORD, 0L)
+        );
+    }
+
+    @ParameterizedTest
+    @MethodSource("truncationSource")
+    void retainsLowBitsAndInterpretsSign(long input, WordSize size, long expected) {
+        assertEquals(expected, new Number(input, size).getLongValue());
     }
 }
-

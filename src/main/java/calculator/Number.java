@@ -1,20 +1,20 @@
 package calculator;
 
-import java.util.BitSet;
-
 public class Number {
-    private BitSet bitSet;
+    private final long value;
+    private final WordSize wordSize;
 
     public Number(long value, WordSize wSize) {
-        this.bitSet = BitSet.valueOf(new long[] { value });
+        this.wordSize = wSize;
+        int shift = 64 - wSize.value();
+        this.value = (value << shift) >> shift;
     }
 
     public long getLongValue() {
-        long ret = bitSet.toLongArray()[0];
-        return ret;
+        return value;
     }
 
     public String represent(NumericSystem nsystem) {
-        return nsystem.represent(this.getLongValue());
+        return nsystem.represent(value, wordSize);
     }
 }

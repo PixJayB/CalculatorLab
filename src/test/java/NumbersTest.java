@@ -1,43 +1,34 @@
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.MethodSource;
-import org.junit.jupiter.params.provider.Arguments;
-
 import calculator.Number;
 import calculator.NumericSystem;
 import calculator.WordSize;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import java.util.stream.Stream;
 
-public class NumbersTest {
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-    private static Stream<Arguments> representationArgumentsSource() {
+public class NumbersTest {
+    static Stream<Arguments> representationArgumentsSource() {
         return Stream.of(
-                Arguments.of(
-                        (long) 17,
-                        WordSize.BYTE,
-                        NumericSystem.BINARY,
-                        new String("0001 0001")),
-                Arguments.of(
-                        (long) -17,
-                        WordSize.BYTE,
-                        NumericSystem.BINARY,
-                        new String("1110 1111")), // to fix
-                Arguments.of(
-                        (long) 124,
-                        WordSize.QWORD,
-                        NumericSystem.HEXADECIMAL,
-                        new String("7C")));
+                Arguments.of(0L, WordSize.BYTE, NumericSystem.DECIMAL, "0"),
+                Arguments.of(0L, WordSize.BYTE, NumericSystem.BINARY, "0000"),
+                Arguments.of(17L, WordSize.BYTE, NumericSystem.BINARY, "0001 0001"),
+                Arguments.of(-17L, WordSize.BYTE, NumericSystem.BINARY, "1110 1111"),
+                Arguments.of(257L, WordSize.WORD, NumericSystem.BINARY, "0001 0000 0001"),
+                Arguments.of(124L, WordSize.QWORD, NumericSystem.HEXADECIMAL, "7C"),
+                Arguments.of(-1L, WordSize.BYTE, NumericSystem.HEXADECIMAL, "FF"),
+                Arguments.of(64L, WordSize.WORD, NumericSystem.OCTAL, "100"),
+                Arguments.of(123456L, WordSize.DWORD, NumericSystem.DECIMAL, "123 456"),
+                Arguments.of(-42L, WordSize.BYTE, NumericSystem.DECIMAL, "-42"),
+                Arguments.of(Long.MIN_VALUE, WordSize.QWORD, NumericSystem.DECIMAL, "-9 223 372 036 854 775 808")
+        );
     }
 
     @ParameterizedTest
     @MethodSource("representationArgumentsSource")
-    public void representation(long val, WordSize wordSize, NumericSystem numericSystem, String expected) {
-
-        Number num = new Number(val, wordSize);
-        String actual = num.represent(numericSystem);
-
-        assertEquals(expected, actual);
+    void representsNumberInRequestedSystem(long value, WordSize size, NumericSystem system, String expected) {
+        assertEquals(expected, new Number(value, size).represent(system));
     }
 }
