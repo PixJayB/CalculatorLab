@@ -116,11 +116,18 @@ public enum NumericSystem {
                 spaceIntervalCounter = 0;
             } else
                 spaceIntervalCounter++;
-            string = ((char) ('0' + remainder)) + string;
+            string = getDigit(remainder) + string;
         }
         return string.toString().toUpperCase();
     }
 
+    private char getDigit(byte b) {
+        if (b < 10) {
+            return (char)('0' + b);
+        }
+        else return (char)('a' + b - 10); 
+        // return '#';
+    }
     public String represent(long v) {
 
         return switch (this.negativeNumberRepresentation()) {

@@ -18,7 +18,17 @@ public class NumbersTest {
                         (long) 17,
                         WordSize.BYTE,
                         NumericSystem.BINARY,
-                        new String("0001 0001")));
+                        new String("0001 0001")),
+                Arguments.of(
+                        (long) -17,
+                        WordSize.BYTE,
+                        NumericSystem.BINARY,
+                        new String("1110 1111")), // to fix
+                Arguments.of(
+                        (long) 124,
+                        WordSize.QWORD,
+                        NumericSystem.HEXADECIMAL,
+                        new String("7C")));
     }
 
     @ParameterizedTest
