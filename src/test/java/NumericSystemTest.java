@@ -14,16 +14,16 @@ public class NumericSystemTest {
         return Stream.of(
                 Arguments.of(
                         NumericSystem.BINARY,
-                        new String("BIN")),
+                        "BIN"),
                 Arguments.of(
                         NumericSystem.OCTAL,
-                        new String("OCT")),
+                        "OCT"),
                 Arguments.of(
                         NumericSystem.DECIMAL,
-                        new String("DEC")),
+                        "DEC"),
                 Arguments.of(
                         NumericSystem.HEXADECIMAL,
-                        new String("HEX")));
+                        "HEX"));
     }
 
     @ParameterizedTest

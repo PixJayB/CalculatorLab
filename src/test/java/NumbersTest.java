@@ -32,16 +32,4 @@ public class NumbersTest {
     void representsNumberInRequestedSystem(long value, WordSize size, NumericSystem system, String expected) {
         assertEquals(expected, system.represent(new NumberImpl(value) ,size));
     }
-
-    static Stream<Arguments> conversionArgumentsSource() {
-
-        return Stream.of(
-                Arguments.of());
-    }
-
-    @ParameterizedTest
-    @MethodSource("conversionArgumentsSource")
-    void convertsTo() {
-
-    }
 }

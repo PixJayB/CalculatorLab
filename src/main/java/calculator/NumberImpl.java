@@ -1,11 +1,5 @@
 package calculator;
 
-/**
- * @implSpec Zważywszy na to, że rozmiar słowa nie jest cechą wpływającą na
- *           zachowanie
- *           liczby przy większości
- * 
- */
 public class NumberImpl implements Number{
     private long value;
 
@@ -18,21 +12,10 @@ public class NumberImpl implements Number{
         this.trim(wordSize);
     }
 
-    /**
-     * 
-     * @return Przechowywana wartosc typu <code>long</code>
-     */
     public long longValue() {
         return value;
     }
 
-    /**
-     * @param wordSize rozmiar słowa
-     * 
-     * @implSpec Propaguje odpowiedni bit znaku na bity poza rozmiarem słowa
-     * 
-     * @return <code>this</code>
-     */
     public NumberImpl trim(WordSize wordSize) {
         long mask = wordSize.mask();
 
@@ -49,11 +32,6 @@ public class NumberImpl implements Number{
         return (value >> (wordSize.value - 1) & 1L) == 1L;
     }
 
-    /**
-     * 
-     * @param v
-     * @return 64-znakowy napis zawierający reprezentację bitową przechowywanej wartości
-     */
     public String bitRepresentation() {
         long v = value;
         int n = 64;
