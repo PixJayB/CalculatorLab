@@ -11,9 +11,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class WordSizeTest {
     static Stream<Arguments> sizesSource() {
         return Stream.of(
-                Arguments.of(WordSize.BYTE, 8, -128L, 127L),
-                Arguments.of(WordSize.WORD, 16, -32768L, 32767L),
-                Arguments.of(WordSize.DWORD, 32, -2147483648L, 2147483647L),
+                Arguments.of(WordSize.BYTE, 8, Byte.MIN_VALUE, Byte.MAX_VALUE),
+                Arguments.of(WordSize.WORD, 16, Short.MIN_VALUE, Short.MAX_VALUE),
+                Arguments.of(WordSize.DWORD, 32, Integer.MIN_VALUE, Integer.MAX_VALUE),
                 Arguments.of(WordSize.QWORD, 64, Long.MIN_VALUE, Long.MAX_VALUE)
         );
     }

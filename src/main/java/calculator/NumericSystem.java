@@ -11,16 +11,6 @@ public enum NumericSystem {
         public byte spaceInterval() {
             return 4;
         }
-
-        @Override
-        public NegativeNumberRepresentation negativeNumberRepresentation() {
-            return NegativeNumberRepresentation.TWOS_COMPLEMENT;
-        }
-        
-        @Override
-        public byte numberOfDigitsDivider() {
-            return 4;
-        }
     },
     OCTAL {
         @Override
@@ -32,36 +22,15 @@ public enum NumericSystem {
         public byte spaceInterval() {
             return 3;
         }
-
-        @Override
-        public NegativeNumberRepresentation negativeNumberRepresentation() {
-            return NegativeNumberRepresentation.TWOS_COMPLEMENT;
-        }
-
-        @Override
-        public byte numberOfDigitsDivider() {
-            return 1;
-        }
     },
     DECIMAL {
         @Override
         public byte base() {
             return 10;
         }
-
         @Override
         public byte spaceInterval() {
             return 3;
-        }
-
-        @Override
-        public NegativeNumberRepresentation negativeNumberRepresentation() {
-            return NegativeNumberRepresentation.MINUS_SIGN;
-        }
-
-        @Override
-        public byte numberOfDigitsDivider() {
-            return 1;
         }
     },
     HEXADECIMAL {
@@ -69,20 +38,9 @@ public enum NumericSystem {
         public byte base() {
             return 16;
         }
-
         @Override
         public byte spaceInterval() {
             return 4;
-        }
-
-        @Override
-        public NegativeNumberRepresentation negativeNumberRepresentation() {
-            return NegativeNumberRepresentation.TWOS_COMPLEMENT;
-        }
-
-        @Override
-        public byte numberOfDigitsDivider() {
-            return 1;
         }
     };
 
@@ -90,20 +48,8 @@ public enum NumericSystem {
 
     public abstract byte spaceInterval();
 
-    public abstract NegativeNumberRepresentation negativeNumberRepresentation();
-
-    public abstract byte numberOfDigitsDivider();
-
     public String code() {
         return this.name().substring(0, 3);
-    }
-
-    public static enum NegativeNumberRepresentation {
-        MINUS_SIGN, TWOS_COMPLEMENT;
-    }
-
-    public String representStandard(long value) {
-        return represent(value, WordSize.QWORD);
     }
 
     public String represent(long value) {

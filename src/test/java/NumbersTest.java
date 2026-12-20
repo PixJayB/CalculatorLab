@@ -20,8 +20,10 @@ public class NumbersTest {
                 Arguments.of(124L, WordSize.QWORD, NumericSystem.HEXADECIMAL, "7C"),
                 Arguments.of(-1L, WordSize.BYTE, NumericSystem.HEXADECIMAL, "FF"),
                 Arguments.of(64L, WordSize.WORD, NumericSystem.OCTAL, "100"),
+                Arguments.of(576L, WordSize.WORD, NumericSystem.OCTAL, "1 100"),
                 Arguments.of(123456L, WordSize.DWORD, NumericSystem.DECIMAL, "123 456"),
                 Arguments.of(-42L, WordSize.BYTE, NumericSystem.DECIMAL, "-42"),
+                Arguments.of(-24136L, WordSize.WORD, NumericSystem.DECIMAL, "-24 136"),
                 Arguments.of(Long.MIN_VALUE, WordSize.QWORD, NumericSystem.DECIMAL, "-9 223 372 036 854 775 808")
         );
     }
