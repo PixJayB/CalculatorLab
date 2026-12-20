@@ -10,7 +10,7 @@ import calculator.NumericSystem;
 
 public class NumericSystemTest {
 
-    private static Stream<Arguments> numericSystemAndTheirCodes() {
+    private static Stream<Arguments> numericSystemCodeArgumentsSource() {
         return Stream.of(
                 Arguments.of(
                         NumericSystem.BINARY,
@@ -27,7 +27,7 @@ public class NumericSystemTest {
     }
 
     @ParameterizedTest
-    @MethodSource("numericSystemAndTheirCodes")
+    @MethodSource("numericSystemCodeArgumentsSource")
     public void numericSystemCode(NumericSystem nSystem, String expectedCode) {
         String actualCode = nSystem.code();
         assertEquals(expectedCode, actualCode);

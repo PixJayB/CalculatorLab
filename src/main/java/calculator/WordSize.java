@@ -1,33 +1,32 @@
 package calculator;
 
 public enum WordSize {
-    QWORD {
-        @Override
-        public byte value() {
-            return 64;
-        }
-    },
-    DWORD {
-        @Override
-        public byte value() {
-            return 32;
-        }
-    },
-    WORD {
-        @Override
-        public byte value() {
-            return 16;
-        }
-    },
-    BYTE {
-        @Override
-        public byte value() {
-            return 8;
-        }
-    };
+    QWORD(64),
+    DWORD(32),
+    WORD(16),
+    BYTE(8);
 
-    public abstract byte value();
+    public final int value;
+    
+    /**
+     * @param value
+     */
+    private WordSize(int value) {
+        this.value = value;
+    }
 
+    /**
+     * @return Jedynki na wszystkich pozycjach mieszczących się w zakresie słowa, zera na pozostałych pozycjach
+     */
+    public long mask() {
+        if (value == 64)
+            return -1;
+        return (1L << value) - 1;
+    }
+
+    /**
+     * @return Zadeklarowaną nazwę instancji enumeratora
+     */
     public String code() {
         return this.name();
     }

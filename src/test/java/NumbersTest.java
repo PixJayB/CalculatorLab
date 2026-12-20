@@ -1,4 +1,4 @@
-import calculator.Number;
+import calculator.NumberImpl;
 import calculator.NumericSystem;
 import calculator.WordSize;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -24,13 +24,24 @@ public class NumbersTest {
                 Arguments.of(123456L, WordSize.DWORD, NumericSystem.DECIMAL, "123 456"),
                 Arguments.of(-42L, WordSize.BYTE, NumericSystem.DECIMAL, "-42"),
                 Arguments.of(-24136L, WordSize.WORD, NumericSystem.DECIMAL, "-24 136"),
-                Arguments.of(Long.MIN_VALUE, WordSize.QWORD, NumericSystem.DECIMAL, "-9 223 372 036 854 775 808")
-        );
+                Arguments.of(Long.MIN_VALUE, WordSize.QWORD, NumericSystem.DECIMAL, "-9 223 372 036 854 775 808"));
     }
 
     @ParameterizedTest
     @MethodSource("representationArgumentsSource")
     void representsNumberInRequestedSystem(long value, WordSize size, NumericSystem system, String expected) {
-        assertEquals(expected, new Number(value, size).represent(system));
+        assertEquals(expected, system.represent(new NumberImpl(value) ,size));
+    }
+
+    static Stream<Arguments> conversionArgumentsSource() {
+
+        return Stream.of(
+                Arguments.of());
+    }
+
+    @ParameterizedTest
+    @MethodSource("conversionArgumentsSource")
+    void convertsTo() {
+
     }
 }

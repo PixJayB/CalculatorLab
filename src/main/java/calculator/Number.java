@@ -1,20 +1,31 @@
 package calculator;
 
-public class Number {
-    private final long value;
-    private final WordSize wordSize;
+public interface Number {
 
-    public Number(long value, WordSize wSize) {
-        this.wordSize = wSize;
-        int shift = 64 - wSize.value();
-        this.value = (value << shift) >> shift;
-    }
+    /**
+     * @return Przechowywana wartosc typu <code>long</code>
+     */
+    long longValue();
 
-    public long getLongValue() {
-        return value;
-    }
+    /**
+     * @param wordSize rozmiar słowa
+     * 
+     * @implSpec Propaguje odpowiedni bit znaku na bity poza rozmiarem słowa
+     * 
+     * @return <code>this</code>
+     */
+    Number trim(WordSize wordSize);
 
-    public String represent(NumericSystem nsystem) {
-        return nsystem.represent(value, wordSize);
-    }
+    /**
+     * @param wordSize
+     * @return prawdziwość równości bitu znaku i jedynki
+     */
+    boolean isNegative(WordSize wordSize);
+
+    /**
+     * @param v
+     * @return 64-znakowy napis zawierający reprezentację bitową przechowywanej wartości
+     */
+    String bitRepresentation();
+
 }
