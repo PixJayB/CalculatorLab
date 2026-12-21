@@ -1,6 +1,9 @@
 import calculator.NumberImpl;
 import calculator.NumericSystem;
 import calculator.WordSize;
+import calculator.Operation;
+import calculator.Addition;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -30,6 +33,18 @@ public class NumbersTest {
     @ParameterizedTest
     @MethodSource("representationArgumentsSource")
     void representsNumberInRequestedSystem(long value, WordSize size, NumericSystem system, String expected) {
-        assertEquals(expected, system.represent(new NumberImpl(value) ,size));
+        assertEquals(expected, system.represent(new NumberImpl(value), size));
+    }
+
+    static Stream<Arguments> operationArgumentsSource() {
+        return Stream.of(
+                Arguments.of(new Addition(), WordSize.BYTE, 127L, 1L, -128L));
+    }
+
+    @ParameterizedTest
+    @MethodSource("operationArgumentsSource")
+    void operation(Operation op, WordSize wSize, long lhs, long rhs, long result) {
+        assertEquals(new NumberImpl(result, wSize),
+                op.calculate(wSize, new NumberImpl(lhs, wSize), new NumberImpl(rhs, wSize)));
     }
 }

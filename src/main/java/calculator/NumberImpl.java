@@ -44,4 +44,10 @@ public class NumberImpl implements Number{
         }
         return s;
     }
+
+    @Override
+    public boolean equals(Object other) {
+        if (other instanceof Number) if (((Number)other).longValue() == this.longValue()) return true;
+        return false;
+    }
 }
