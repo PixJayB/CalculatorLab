@@ -1,7 +1,7 @@
 import calculator.NumberImpl;
 import calculator.NumericSystem;
 import calculator.WordSize;
-import calculator.Operation;
+import calculator.BinaryOperation;
 import calculator.Addition;
 
 import org.junit.jupiter.params.ParameterizedTest;
@@ -38,12 +38,13 @@ public class NumbersTest {
 
     static Stream<Arguments> operationArgumentsSource() {
         return Stream.of(
-                Arguments.of(new Addition(), WordSize.BYTE, 127L, 1L, -128L));
+                Arguments.of(new Addition(), WordSize.BYTE, 127L, 1L, -128L),
+                Arguments.of(new Addition(), WordSize.BYTE, 3L, 2L, 5L));
     }
 
     @ParameterizedTest
     @MethodSource("operationArgumentsSource")
-    void operation(Operation op, WordSize wSize, long lhs, long rhs, long result) {
+    void operation(BinaryOperation op, WordSize wSize, long lhs, long rhs, long result) {
         assertEquals(new NumberImpl(result, wSize),
                 op.calculate(wSize, new NumberImpl(lhs, wSize), new NumberImpl(rhs, wSize)));
     }

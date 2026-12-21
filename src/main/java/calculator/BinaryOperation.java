@@ -1,6 +1,6 @@
 package calculator;
 
-public interface Operation {
+public interface BinaryOperation {
     /**
      * @return trimmed result of operation
      */
